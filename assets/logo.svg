@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Ahu-Osose Clinic logo">
+  <circle cx="24" cy="24" r="23" fill="#F3F8F5" stroke="#227A50" stroke-width="1.5"/>
+  <path d="M24 6c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="#D9A441"/>
+  <path d="M24 15c-8 0-13 6-13 13 0 7 6 12 13 12s13-5 13-12c0-7-5-13-13-13Z" fill="#227A50"/>
+  <path d="M24 26c-3-4-9-3-9 1 0 4 5 7 9 10 4-3 9-6 9-10 0-4-6-5-9-1Z" fill="#F0CE85"/>
+</svg>
