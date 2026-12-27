@@ -1,5 +1,5 @@
 /* =====================================================
-   script.js — application logic
+   script.js: application logic
    Page renderers, the appointment calendar, form
    handling, the router, and general UI wiring.
    Depends on data.js (loaded first).
@@ -19,11 +19,14 @@ function pageMedia(src){
 }
 function pageHome(){
   return `
-  <section class="hero-cinema" role="region" aria-roledescription="carousel" aria-label="Clinic life in pictures" id="hero-slides">
-    <div class="cinema-slides" aria-live="off">
+  <section class="hero-cinema" role="region" aria-label="Clinic life in pictures" id="hero-slides">
+    <div class="cinema-slides" aria-hidden="true">
+      <video class="cinema-video" autoplay muted loop playsinline preload="auto" poster="assets/ahu-osose-intro-poster.jpg" disablepictureinpicture aria-hidden="true" tabindex="-1">
+        <source src="assets/ahu-osose-intro.mp4" type="video/mp4">
+      </video>
       ${HERO_SLIDES.map((s,i)=>`
         <div class="cinema-slide${i===0?' active':''}">
-          <img src="${s.src}" alt="${t(s.altKey)}" ${i===0?'fetchpriority="high"':'loading="lazy"'}${i>0?' aria-hidden="true"':''}>
+          <img src="${s.src}" alt="" ${i===0?'fetchpriority="high"':'loading="lazy"'} aria-hidden="true">
         </div>`).join('')}
     </div>
     <div class="cinema-shade" aria-hidden="true"></div>
@@ -39,17 +42,6 @@ function pageHome(){
         <a class="btn btn-outline btn-cinema-ghost" href="#/first-aid">${icon('alert','icon-sm')} ${t('hero.firstaid')}</a>
       </div>
     </div>
-    <div class="cinema-controls container">
-      <div class="dots" role="group" aria-label="Choose picture">
-        ${HERO_SLIDES.map((s,i)=>`<button type="button" class="dot${i===0?' active':''}" data-slide="${i}" aria-label="Picture ${i+1} of ${HERO_SLIDES.length}: ${t(s.altKey)}" aria-current="${i===0?'true':'false'}"></button>`).join('')}
-      </div>
-      <div class="cinema-nav">
-        <button type="button" class="cinema-arrow" id="cinema-prev" aria-label="Previous picture">‹</button>
-        <button type="button" class="cinema-arrow" id="cinema-next" aria-label="Next picture">›</button>
-        <button type="button" class="slideshow-toggle" id="slideshow-toggle" aria-pressed="false" aria-label="${t('hero.pause')}"><span aria-hidden="true">❚❚</span></button>
-      </div>
-    </div>
-    <div class="cinema-progress" aria-hidden="true"><span id="cinema-progress-bar"></span></div>
   </section>
   <section class="trust-band">
     <div class="container trust-strip trust-strip-cinema">
@@ -229,7 +221,7 @@ function pageFees(){
     <h1>${t('fees.title')}</h1>
     <p class="lead">${t('fees.lead')}</p>
     ${pageMedia(PAGE_ART.fees)}
-    <div class="callout callout-green" style="max-width:760px;">${icon('check')}<div><strong>${t('fees.emg.t')}</strong><p>${t('fees.emg.d')}</p></div></div>
+    <div class="callout callout-green" style="max-width:760px; margin-top:28px;">${icon('check')}<div><strong>${t('fees.emg.t')}</strong><p>${t('fees.emg.d')}</p></div></div>
   </section>
   <section class="band" style="padding-top:24px;">
     <div class="container two-col">
@@ -383,7 +375,7 @@ function pageFirstAidList(){
     <h1>${t('fa.title')}</h1>
     <p class="lead">${t('fa.lead')}</p>
     ${pageMedia(PAGE_ART.firstAid)}
-    <div class="callout callout-red" style="max-width:760px;">
+    <div class="callout callout-red" style="max-width:760px; margin-top:28px;">
       ${icon('alert')}
       <div><strong>${t('fa.always')}</strong><p>${t('fa.always.d')}</p></div>
     </div>
@@ -422,7 +414,7 @@ function pageFirstAidDetail(id){
         <p class="small">${t('fa.need.d')}</p>
         <div class="stack" style="gap:10px;">
           <a class="btn btn-emergency btn-block" href="tel:+2347062019538">${icon('phone','icon-sm')} Call 0706 201 9538</a>
-          <a class="btn btn-primary btn-block" href="${waLink(WA_NUM,'Emergency: I need help with — '+f.title)}" target="_blank" rel="noopener">${icon('whatsapp','icon-sm')} ${t('fa.whats')}</a>
+          <a class="btn btn-primary btn-block" href="${waLink(WA_NUM,'Emergency: I need help with '+f.title)}" target="_blank" rel="noopener">${icon('whatsapp','icon-sm')} ${t('fa.whats')}</a>
           <a class="btn btn-outline btn-block" href="#/first-aid">${t('fa.back')}</a>
         </div>
       </div>
@@ -441,7 +433,7 @@ function pageAppointments(){
     <h1>${t('appt.title')}</h1>
     <p class="lead">${t('appt.lead')}</p>
     ${pageMedia(PAGE_ART.appointments)}
-    <div class="callout callout-red" style="max-width:760px;">${icon('alert')}<div><strong>${t('emg.title')}</strong><p>${t('misc.emg.skip')} <a href="tel:+2347062019538" style="text-decoration:underline;">${t('misc.callnow')}</a> ${t('misc.or.open')} <a href="#/first-aid" style="text-decoration:underline;">${t('nav.firstaid')}</a>.</p></div></div>
+    <div class="callout callout-red" style="max-width:760px; margin-top:28px;">${icon('alert')}<div><strong>${t('emg.title')}</strong><p>${t('misc.emg.skip')} <a href="tel:+2347062019538" style="text-decoration:underline;">${t('misc.callnow')}</a> ${t('misc.or.open')} <a href="#/first-aid" style="text-decoration:underline;">${t('nav.firstaid')}</a>.</p></div></div>
   </section>
   <section class="band" style="padding-top:24px;">
     <div class="container two-col">
@@ -587,7 +579,7 @@ function initAppointmentsPage(){
     }
     if(!valid) return;
     const notes = document.getElementById('a-notes').value.trim();
-    const msg = `Appointment request — Ahu-Osose Clinic%0A`+
+    const msg = `Appointment request: Ahu-Osose Clinic%0A`+
       `Service: ${service.value}%0A`+
       `Name: ${name.value}%0A`+
       `Phone: ${phone.value}%0A`+
@@ -595,13 +587,13 @@ function initAppointmentsPage(){
       `Time: ${apptState.selectedSlot||'Any time'}%0A`+
       (notes?`Notes: ${notes}%0A`:'');
     const link = `https://wa.me/${WA_NUM}?text=${msg}`;
-    const smsBody = `Appointment request - Ahu-Osose Clinic. Service: ${service.value}. Name: ${name.value}. Phone: ${phone.value}. Date: ${apptState.selectedDate}. Time: ${apptState.selectedSlot||'Any time'}.` + (notes?` Notes: ${notes}`:'');
-    const saved = storeAdd('booking', `${service.value} — ${apptState.selectedDate} ${apptState.selectedSlot||''}`, `${name.value} / ${phone.value}${notes?' / '+notes:''}`);
+    const smsBody = `Appointment request: Ahu-Osose Clinic. Service: ${service.value}. Name: ${name.value}. Phone: ${phone.value}. Date: ${apptState.selectedDate}. Time: ${apptState.selectedSlot||'Any time'}.` + (notes?` Notes: ${notes}`:'');
+    const saved = storeAdd('booking', `${service.value}, ${apptState.selectedDate} ${apptState.selectedSlot||''}`, `${name.value} / ${phone.value}${notes?' / '+notes:''}`);
     const payload = {ref:saved.ref, kind:'appointment', service:service.value, name:name.value, phone:phone.value, date:apptState.selectedDate, time:apptState.selectedSlot||'Any time', notes};
     postBackend(payload).then(r=>{ if(r.ok) markSynced(saved.ref); const st=document.getElementById('appt-sync'); if(st) st.textContent = r.ok?t('admin.synced'):t('admin.savefail'); });
     document.getElementById('appt-confirm').innerHTML = `
       <div class="confirm-box">
-        <strong>${icon('check','icon-sm')} ${t('appt.done')} — ${saved.ref}</strong>
+        <strong>${icon('check','icon-sm')} ${t('appt.done')}: ${saved.ref}</strong>
         <p class="small" style="margin-top:8px;">${t('appt.done.d')} <span id="appt-sync">${t('admin.saved')}</span>. ${t('admin.ref')}: <strong>${saved.ref}</strong></p>
         <a class="btn btn-primary btn-block" style="margin-top:6px;" href="${link}" target="_blank" rel="noopener">${icon('whatsapp','icon-sm')} ${t('appt.wa')}</a>
         <a class="btn btn-outline btn-block" style="margin-top:8px;" href="${smsLink(SMS_NUM, smsBody)}">${t('appt.sms')}</a>
@@ -723,16 +715,16 @@ function initContactPage(){
     const name = document.getElementById('c-name').value;
     const phone = document.getElementById('c-phone').value;
     const msg = document.getElementById('c-msg').value;
-    const text = `Website message — ${subject}%0AName: ${name}%0APhone: ${phone}%0AMessage: ${msg}` + (rating?`%0ARating: ${rating}/5`:'');
+    const text = `Website message: ${subject}%0AName: ${name}%0APhone: ${phone}%0AMessage: ${msg}` + (rating?`%0ARating: ${rating}/5`:'');
     const link = `https://wa.me/${WA_NUM}?text=${text}`;
-    const saved = storeAdd('message', `${subject} — ${name}`, `${phone} / ${msg}${rating?' / '+rating+'/5':''}`);
+    const saved = storeAdd('message', `${subject}: ${name}`, `${phone} / ${msg}${rating?' / '+rating+'/5':''}`);
     postBackend({ref:saved.ref, kind:'message', subject, name, phone, msg, rating}).then(r=>{ if(r.ok) markSynced(saved.ref); const st=document.getElementById('contact-sync'); if(st) st.textContent = r.ok?t('admin.synced'):t('admin.savefail'); });
     document.getElementById('contact-confirm').innerHTML = `
       <div class="confirm-box">
-        <strong>${icon('check','icon-sm')} ${t('contact.one')} — ${saved.ref}</strong>
+        <strong>${icon('check','icon-sm')} ${t('contact.one')}: ${saved.ref}</strong>
         <p class="small" style="margin-top:8px;">${t('contact.one.d')} <span id="contact-sync">${t('admin.saved')}</span>.</p>
         <a class="btn btn-primary btn-block" href="${link}" target="_blank" rel="noopener">${icon('whatsapp','icon-sm')} ${t('appt.wa')}</a>
-        <a class="btn btn-outline btn-block" style="margin-top:8px;" href="${smsLink(SMS_NUM, `Website message - ${subject}. Name: ${name}. Phone: ${phone}. Message: ${msg}`)}">${t('appt.sms')}</a>
+        <a class="btn btn-outline btn-block" style="margin-top:8px;" href="${smsLink(SMS_NUM, `Website message: ${subject}. Name: ${name}. Phone: ${phone}. Message: ${msg}`)}">${t('appt.sms')}</a>
       </div>`;
     document.getElementById('contact-confirm').scrollIntoView({behavior:'smooth', block:'nearest'});
   });
@@ -980,7 +972,7 @@ function pageOutreach(){
     <div class="container two-col">
       <div>
         <div class="fee-table">
-          ${locOutreach().map(o=>`<div class="fee-row"><span><strong>${o.place}</strong><br><span class="small muted">${o.date} — ${o.detail}</span></span></div>`).join('')}
+          ${locOutreach().map(o=>`<div class="fee-row"><span><strong>${o.place}</strong><br><span class="small muted">${o.date}: ${o.detail}</span></span></div>`).join('')}
         </div>
         <p class="small muted" style="margin-top:10px;">${t('out.note')}</p>
       </div>
@@ -1066,7 +1058,7 @@ function pageAdmin(){
     <p class="lead">${t('admin.lead')}</p>
     <div class="callout callout-blue" role="note" aria-label="Prototype storage notice" style="max-width:760px; margin-top:14px;">
       ${icon('shieldCheck')}
-      <div><strong>Prototype notice — no real patient data here.</strong><p>Requests on this page are stored <strong>locally in this browser only</strong> unless <code>BACKEND.formEndpoint</code> is configured${(typeof BACKEND!=='undefined' && BACKEND.formEndpoint) ? ' (a backend endpoint IS configured — submissions are also posted there)' : ' (no backend endpoint is configured right now)'}. Do not enter sensitive health information (no PHI) into this demo queue.</p></div>
+      <div><strong>Prototype notice: no real patient data here.</strong><p>Requests on this page are stored <strong>locally in this browser only</strong> unless <code>BACKEND.formEndpoint</code> is configured${(typeof BACKEND!=='undefined' && BACKEND.formEndpoint) ? ' (a backend endpoint IS configured; submissions are also posted there)' : ' (no backend endpoint is configured right now)'}. Do not enter sensitive health information (no PHI) into this demo queue.</p></div>
     </div>
   </section>
   <section class="band" style="padding-top:24px;">
@@ -1104,7 +1096,7 @@ function paintAdmin(){
   el.innerHTML = rows.map(r=>`
     <div class="fee-row" style="align-items:start;">
       <span><strong>${r.ref}</strong> · ${r.type==='booking'?t('admin.bookings'):t('admin.messages')} · ${r.status}${r.synced?' · ✓':''}<br>
-      <span class="small muted">${r.created.slice(0,10)} — ${r.summary}<br>${r.detail}</span></span>
+      <span class="small muted">${r.created.slice(0,10)}: ${r.summary}<br>${r.detail}</span></span>
       <span style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
         <button type="button" class="btn btn-outline btn-sm" data-act="confirmed" data-ref="${r.ref}">${t('admin.confirm')}</button>
         <button type="button" class="btn btn-outline btn-sm" data-act="cancelled" data-ref="${r.ref}">${t('admin.cancel')}</button>
@@ -1137,73 +1129,61 @@ function initAdminPage(){
   document.getElementById('admin-clear').addEventListener('click', ()=>{ if(confirm('Clear all saved requests on this device?')){ storeClear(); paintAdmin(); } });
 }
 
-/* ---- Full-screen cinema intro: video-like slideshow ---- */
+/* ---- Full-screen cinema intro: muted autoplay background video + looping stills ---- */
+function enforceBackgroundVideo(el){
+  if(!el || el.tagName!=='VIDEO') return;
+  el.autoplay = true;
+  el.muted = true;
+  try{ el.defaultMuted = true; }catch(e){}
+  el.loop = true;
+  el.controls = false;
+  el.removeAttribute('controls');
+  el.setAttribute('autoplay','');
+  el.setAttribute('muted','');
+  el.setAttribute('loop','');
+  el.setAttribute('playsinline','');
+  el.setAttribute('disablepictureinpicture','');
+  const p = el.play && el.play();
+  if(p && p.catch) p.catch(()=>{});
+}
+/* Keep every background video muted, looping, inline, and control-free. */
+function enforceAllBackgroundVideos(scope){
+  const host = scope || document;
+  host.querySelectorAll('video').forEach(enforceBackgroundVideo);
+}
 function initHomeSlideshow(){
   const root = document.getElementById('hero-slides');
-  if(!root) return;
+  if(!root) { enforceAllBackgroundVideos(); return; }
+  /* Defensive: no visible playback controls ever remain in the hero. */
+  root.querySelectorAll('#slideshow-toggle, #cinema-prev, #cinema-next, .cinema-controls, .cinema-progress, .dot').forEach(el=>el.remove());
+  enforceAllBackgroundVideos(root);
   const slides = Array.from(root.querySelectorAll('.cinema-slide, .slide'));
-  const dots = Array.from(root.querySelectorAll('.dot'));
-  const toggle = document.getElementById('slideshow-toggle');
-  const prev = document.getElementById('cinema-prev');
-  const next = document.getElementById('cinema-next');
   const caption = document.getElementById('cinema-caption');
-  const bar = document.getElementById('cinema-progress-bar');
   if(!slides.length) return;
-  let index = 0, timer = null;
+  /* If the MP4 is missing, the stills keep looping behind the video poster. */
+  const video = root.querySelector('video.cinema-video');
+  if(video){
+    video.addEventListener('error', ()=>{ video.style.display='none'; }, true);
+    const src = video.querySelector('source');
+    if(src) src.addEventListener('error', ()=>{ video.style.display='none'; });
+  }
+  let index = 0;
   const DURATION = 5500;
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(n){
     index = (n + slides.length) % slides.length;
     slides.forEach((s,i)=>{
       const on = i===index;
       s.classList.toggle('active', on);
-      const img = s.tagName==='IMG' ? s : s.querySelector('img');
-      if(img){ if(on) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden','true'); }
-      if(on){ s.style.zIndex = '2'; void s.offsetWidth; }
-      else { s.style.zIndex = '1'; }
-    });
-    dots.forEach((d,i)=>{
-      d.classList.toggle('active', i===index);
-      if(i===index) d.setAttribute('aria-current','true');
-      else d.removeAttribute('aria-current');
+      if(on){ s.style.zIndex = '1'; void s.offsetWidth; }
+      else { s.style.zIndex = '0'; }
     });
     if(caption && typeof HERO_SLIDES!=='undefined' && HERO_SLIDES[index]){
       const key = HERO_SLIDES[index].capKey || HERO_SLIDES[index].altKey;
       caption.textContent = t(key);
     }
-    if(bar){ bar.style.transition='none'; bar.style.width='0%'; void bar.offsetWidth; bar.style.transition=`width ${DURATION}ms linear`; bar.style.width='100%'; }
   }
-  function stop(){ if(timer){ clearInterval(timer); timer = null; } if(bar){ bar.style.transition='none'; } }
-  function play(){ stop(); if(reduced) return; timer = setInterval(()=>show(index+1), DURATION); if(bar){ bar.style.transition=`width ${DURATION}ms linear`; bar.style.width='100%'; } }
-  function setPaused(paused){
-    if(toggle){
-      toggle.setAttribute('aria-pressed', paused?'true':'false');
-      toggle.setAttribute('aria-label', paused?t('hero.play'):t('hero.pause'));
-      const sp = toggle.querySelector('span'); if(sp) sp.textContent = paused ? '▶' : '❚❚';
-    }
-    if(paused) stop(); else play();
-  }
-  dots.forEach(d=>d.addEventListener('click', ()=>{ show(Number(d.dataset.slide)); play(); }));
-  if(prev) prev.addEventListener('click', ()=>{ show(index-1); play(); });
-  if(next) next.addEventListener('click', ()=>{ show(index+1); play(); });
-  if(toggle) toggle.addEventListener('click', ()=>{
-    setPaused(toggle.getAttribute('aria-pressed')!=='true');
-  });
-  root.addEventListener('pointerenter', ()=>{ if(!reduced) stop(); });
-  root.addEventListener('pointerleave', ()=>{ if(toggle && toggle.getAttribute('aria-pressed')!=='true' && !reduced) play(); });
-  root.addEventListener('focusin', stop);
-  root.addEventListener('focusout', ()=>{ if(toggle && toggle.getAttribute('aria-pressed')!=='true' && !reduced) play(); });
-  /* swipe support */
-  let sx = null;
-  root.addEventListener('touchstart', e=>{ sx = e.touches[0].clientX; }, {passive:true});
-  root.addEventListener('touchend', e=>{
-    if(sx===null) return;
-    const dx = e.changedTouches[0].clientX - sx;
-    if(Math.abs(dx) > 40){ show(index + (dx<0?1:-1)); play(); }
-    sx = null;
-  }, {passive:true});
-  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stop(); else if(toggle && toggle.getAttribute('aria-pressed')!=='true' && !reduced) play(); });
-  show(0); play();
+  show(0);
+  setInterval(()=>show(index+1), DURATION);
 }
 
 function page404(){
@@ -1215,23 +1195,23 @@ function page404(){
 
 /* ============ ROUTER ============ */
 const routes = [
-  {re:/^\/$/, render:()=>pageHome(), title:'Ahu-Osose Clinic & Maternity — Home', after:initHomeSlideshow},
-  {re:/^\/about$/, render:()=>pageAbout(), title:'About Us — Ahu-Osose Clinic'},
-  {re:/^\/services$/, render:()=>pageServicesList(), title:'Our Services — Ahu-Osose Clinic'},
-  {re:/^\/services\/([\w-]+)$/, render:(m)=>pageServiceDetail(m[1]), title:'Service — Ahu-Osose Clinic'},
-  {re:/^\/fees$/, render:()=>pageFees(), title:'Fees & Insurance — Ahu-Osose Clinic'},
-  {re:/^\/maternity$/, render:()=>pageMaternity(), title:'Pregnancy & Delivery — Ahu-Osose Clinic', after:initMaternityPage},
-  {re:/^\/child-health$/, render:()=>pageChildHealth(), title:'Child Health & Immunization — Ahu-Osose Clinic', after:initChildHealthPage},
-  {re:/^\/outreach$/, render:()=>pageOutreach(), title:'Community Outreach — Ahu-Osose Clinic'},
-  {re:/^\/admin$/, render:()=>pageAdmin(), title:'Staff Queue — Ahu-Osose Clinic', after:initAdminPage},
-  {re:/^\/team$/, render:()=>pageTeam(), title:'Our Team — Ahu-Osose Clinic'},
-  {re:/^\/first-aid$/, render:()=>pageFirstAidList(), title:'First Aid Guide — Ahu-Osose Clinic'},
-  {re:/^\/first-aid\/([\w-]+)$/, render:(m)=>pageFirstAidDetail(m[1]), title:'First Aid — Ahu-Osose Clinic'},
-  {re:/^\/appointments$/, render:()=>pageAppointments(), title:'Book an Appointment — Ahu-Osose Clinic', after:initAppointmentsPage},
-  {re:/^\/contact$/, render:()=>pageContact(), title:'Contact Us — Ahu-Osose Clinic', after:initContactPage},
-  {re:/^\/faq$/, render:()=>pageFAQ(), title:'FAQs — Ahu-Osose Clinic', after:initFAQPage},
-  {re:/^\/privacy$/, render:()=>pagePrivacy(), title:'Privacy Policy — Ahu-Osose Clinic'},
-  {re:/^\/terms$/, render:()=>pageTerms(), title:'Terms of Use — Ahu-Osose Clinic'}
+  {re:/^\/$/, render:()=>pageHome(), title:'Ahu-Osose Clinic & Maternity: Home', after:initHomeSlideshow},
+  {re:/^\/about$/, render:()=>pageAbout(), title:'About Us: Ahu-Osose Clinic'},
+  {re:/^\/services$/, render:()=>pageServicesList(), title:'Our Services: Ahu-Osose Clinic'},
+  {re:/^\/services\/([\w-]+)$/, render:(m)=>pageServiceDetail(m[1]), title:'Service: Ahu-Osose Clinic'},
+  {re:/^\/fees$/, render:()=>pageFees(), title:'Fees & Insurance: Ahu-Osose Clinic'},
+  {re:/^\/maternity$/, render:()=>pageMaternity(), title:'Pregnancy & Delivery: Ahu-Osose Clinic', after:initMaternityPage},
+  {re:/^\/child-health$/, render:()=>pageChildHealth(), title:'Child Health & Immunization: Ahu-Osose Clinic', after:initChildHealthPage},
+  {re:/^\/outreach$/, render:()=>pageOutreach(), title:'Community Outreach: Ahu-Osose Clinic'},
+  {re:/^\/admin$/, render:()=>pageAdmin(), title:'Staff Queue: Ahu-Osose Clinic', after:initAdminPage},
+  {re:/^\/team$/, render:()=>pageTeam(), title:'Our Team: Ahu-Osose Clinic'},
+  {re:/^\/first-aid$/, render:()=>pageFirstAidList(), title:'First Aid Guide: Ahu-Osose Clinic'},
+  {re:/^\/first-aid\/([\w-]+)$/, render:(m)=>pageFirstAidDetail(m[1]), title:'First Aid: Ahu-Osose Clinic'},
+  {re:/^\/appointments$/, render:()=>pageAppointments(), title:'Book an Appointment: Ahu-Osose Clinic', after:initAppointmentsPage},
+  {re:/^\/contact$/, render:()=>pageContact(), title:'Contact Us: Ahu-Osose Clinic', after:initContactPage},
+  {re:/^\/faq$/, render:()=>pageFAQ(), title:'FAQs: Ahu-Osose Clinic', after:initFAQPage},
+  {re:/^\/privacy$/, render:()=>pagePrivacy(), title:'Privacy Policy: Ahu-Osose Clinic'},
+  {re:/^\/terms$/, render:()=>pageTerms(), title:'Terms of Use: Ahu-Osose Clinic'}
 ];
 
 function render(){
@@ -1246,7 +1226,7 @@ function render(){
     if(matched.after) matched.after();
   } else {
     main.innerHTML = page404();
-    document.title = 'Page not found — Ahu-Osose Clinic';
+    document.title = 'Page not found: Ahu-Osose Clinic';
   }
   document.querySelectorAll('nav.primary-nav a').forEach(a=>{
     const route = a.getAttribute('data-route');

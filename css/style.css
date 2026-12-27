@@ -1,6 +1,6 @@
 /* =====================================================
    Ahu-Osose (Power of God) Clinic & Maternity
-   Stylesheet — calm clinical hierarchy, WCAG 2.1 AA
+   Stylesheet: calm clinical hierarchy, WCAG 2.1 AA
    contrast, 44px touch targets, resilient modes.
    ===================================================== */
 
@@ -62,7 +62,7 @@ ul{padding-left:1.2em;}
 .container{max-width:var(--container); margin:0 auto; padding:0 24px;}
 @media (max-width:640px){ .container{padding:0 18px;} }
 
-/* focus — always visible, never clipped */
+/* focus: always visible, never clipped */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{
   outline:3px solid var(--gold-500); outline-offset:3px; border-radius:6px;
 }
@@ -173,7 +173,7 @@ nav.primary-nav a.active{color:var(--on-green-soft); background:var(--green-100)
 .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px;}
 .hero-ctas .btn{flex:0 1 auto;}
 .hero-art{position:relative; aspect-ratio:1/1; max-width:460px; margin:0 auto;}
-/* hero slideshow — instant visual story, no reading required */
+/* hero slideshow: instant visual story, no reading required */
 .hero-slideshow{border-radius:28px; overflow:hidden; border:1.5px solid var(--border); box-shadow:var(--shadow-2); background:var(--surface);}
 .hero-slideshow .slides{position:relative; aspect-ratio:1/1; max-height:460px;}
 .hero-slideshow .slide{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease;}
@@ -187,7 +187,7 @@ nav.primary-nav a.active{color:var(--on-green-soft); background:var(--green-100)
 @media (prefers-reduced-motion: reduce){
   .hero-slideshow .slide{transition:none;}
 }
-/* ============ HERO CINEMA — full-screen intro directly under nav ============ */
+/* ============ HERO CINEMA: full-screen intro directly under nav ============ */
 .hero-cinema{position:relative; width:100%; height:clamp(560px, 92svh, 900px); min-height:560px; overflow:hidden; background:#0C1F16; isolation:isolate;}
 .cinema-slides{position:absolute; inset:0;}
 .cinema-slide{position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; overflow:hidden;}
@@ -206,15 +206,9 @@ nav.primary-nav a.active{color:var(--on-green-soft); background:var(--green-100)
 .cinema-ctas .btn{box-shadow:0 8px 28px rgba(0,0,0,.35);}
 .btn-cinema-ghost{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.7); color:#fff; backdrop-filter:blur(6px);}
 .btn-cinema-ghost:hover{border-color:#fff; color:#fff;}
-.cinema-controls{position:absolute; z-index:5; left:0; right:0; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
-.cinema-controls .dots{display:flex; gap:6px;}
-.cinema-controls .dot{width:48px; height:48px; display:flex; align-items:center; justify-content:center; background:none; border:none; cursor:pointer;}
-.cinema-controls .dot::after{content:""; width:30px; height:6px; border-radius:999px; background:rgba(255,255,255,.5);}
-.cinema-controls .dot.active::after{background:#fff; width:40px;}
-.cinema-nav{display:flex; align-items:center; gap:10px;}
-.cinema-arrow{width:48px; height:48px; border-radius:50%; border:2px solid rgba(255,255,255,.75); background:rgba(8,20,14,.5); color:#fff; font-size:1.5rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
-.cinema-progress{position:absolute; z-index:5; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.22);}
-.cinema-progress span{display:block; height:100%; width:0; background:var(--gold-500);}
+.cinema-video{position:absolute; inset:0; z-index:2; width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none;}
+/* No visible playback controls: background video stays muted, looping, and inline. */
+.cinema-controls, .cinema-progress, .slideshow-toggle, .cinema-nav, .cinema-arrow{display:none !important;}
 .trust-band{background:var(--surface);}
 .trust-strip-cinema{margin-top:0; padding-top:22px; padding-bottom:22px; border-top:none;}
 @media (max-width:640px){
@@ -265,9 +259,9 @@ section.band[style]{padding-top:20px !important;}
 .card-art img{width:100%; height:100%; object-fit:cover;}
 .card-art-svg{display:flex; align-items:center; justify-content:center; padding:10px 18px;}
 .scene{width:100%; height:100%; max-height:150px;}
-.page-media{margin:20px 0 0; border-radius:22px; overflow:hidden; border:1.5px solid var(--border); max-width:860px;}
-.page-media img{display:block; width:100%; height:220px; object-fit:cover;}
-@media (max-width:640px){ .page-media img{height:160px;} }
+.page-media{margin:28px 0 0; border:1.5px solid var(--border); border-radius:22px; overflow:hidden; max-width:none; width:100%;}
+.page-media img{display:block; width:100%; height:clamp(260px, 40vw, 420px); object-fit:cover; object-position:center;}
+.page-media.page-media-svg{width:auto; max-width:860px; margin-left:auto; margin-right:auto; border:1.5px solid var(--border); border-radius:22px;}
 .page-media-svg{background:var(--surface-2); display:flex; align-items:center; padding:10px 24px;}
 .page-media-svg .scene{max-height:170px;}
 .gallery{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(220px,270px); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 4px 12px; margin:0 -4px;}
@@ -349,7 +343,7 @@ textarea{resize:vertical; min-height:120px;}
 .cal-day:not(.disabled):not(.empty):hover{background:var(--green-100);}
 .cal-day.selected{background:var(--green-700); color:#fff;}
 
-/* FAQ accordion — no max-height clipping */
+/* FAQ accordion: no max-height clipping */
 .faq-item{border-bottom:1.5px solid var(--border);}
 .faq-q{width:100%; text-align:left; background:none; border:none; padding:18px 0; display:flex; justify-content:space-between; gap:16px; align-items:center; cursor:pointer; font-weight:700; font-size:1rem; color:var(--text); min-height:56px;}
 .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s ease;}
@@ -433,7 +427,7 @@ body.low-data #site-header{backdrop-filter:none; background:var(--bg);}
 body.low-data .service-card, body.low-data .card, body.low-data .fa-card{box-shadow:none;}
 body.low-data .hero{background:none;}
 body.low-data .hero-cinema{height:auto; min-height:0; background:var(--green-900);}
-body.low-data .cinema-slides, body.low-data .cinema-shade, body.low-data .cinema-controls, body.low-data .cinema-progress{display:none;}
+body.low-data .cinema-slides, body.low-data .cinema-shade, body.low-data .cinema-controls, body.low-data .cinema-progress, body.low-data .cinema-video{display:none;}
 body.low-data .cinema-content{padding-top:40px; padding-bottom:40px; height:auto;}
 body.low-data img, body.low-data svg.hero-art{display:none;}
 body.low-data .cinema-slide img{display:none;}

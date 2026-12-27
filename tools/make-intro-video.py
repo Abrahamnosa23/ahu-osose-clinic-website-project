@@ -4,7 +4,7 @@
 Usage (on a machine with ffmpeg, e.g. your laptop):
     python3 tools/make-intro-video.py
 
-Output: assets/ahu-osose-intro.mp4 — 1280x720, ~22s, crossfades + captions.
+Output: assets/ahu-osose-intro.mp4: 1280x720, ~22s, crossfades + captions.
 The website itself does not need the MP4: the home page plays the same
 4 scenes as a full-screen motion slideshow. The MP4 is for WhatsApp /
 social / waiting-room TV use.
@@ -14,7 +14,7 @@ import subprocess, shutil, sys, os
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMGS = [
     ("assets/hero-cinema-2.jpg", "Safe births, day and night"),
-    ("assets/hero-cinema-1.jpg", "Your neighbourhood clinic — rural heart, modern care"),
+    ("assets/hero-cinema-1.jpg", "Your neighbourhood clinic, rural heart, modern care"),
     ("assets/hero-cinema-3.jpg", "Every vaccine, on time"),
     ("assets/hero-cinema-4.jpg", "We come to the community"),
 ]
