@@ -111,19 +111,16 @@ const LICENSES = [
   {body:'Corporate Affairs Commission (CAC): business registration', value:'To be added', status:'pending'}
 ];
 
+/* Team roster: names and positions exactly as supplied.
+   Photos live in assets/team-*.jpg (renamed from the uploaded
+   "Name - Position.jpeg" files for safe URLs). */
 const TEAM = [
-  {name:'To be confirmed', role:'Lead Physician', dept:'General & Family Medicine',
-    qual:'MBBS: full name, qualifications and MDCN number to be added',
-    reg:'MDCN: to be added', bio:'Supervising clinician for general care, antenatal risk review and emergency cover. Full profile coming with registration details.'},
-  {name:'To be confirmed', role:'Matron / Head Nurse', dept:'Nursing & Patient Care',
-    qual:'RN / RM: details to be added',
-    reg:'NMCN: to be added', bio:'Leads nursing, delivery-room readiness and 24/7 shift cover. Full profile coming soon.'},
-  {name:'To be confirmed', role:'Laboratory Scientist', dept:'Diagnostics',
-    qual:'BMLS: details to be added',
-    reg:'MLSCN: to be added', bio:'Runs malaria, blood-count, pregnancy and routine panels with same-day results. Full profile coming soon.'},
-  {name:'To be confirmed', role:'Community Health Officer', dept:'Antenatal & Maternity',
-    qual:'CHO: details to be added',
-    reg:'To be added', bio:'Coordinates antenatal classes, immunization days and community outreach. Full profile coming soon.'}
+  {name:'Dr. Courage Paul Ozemenbhoya', role:'Managing Director', dept:'Leadership', photo:'assets/team-chief-medical-director.jpg'},
+  {name:'Juliet Omoh Ozemenbhoya', role:'Medical Director', dept:'Medical Leadership', photo:'assets/team-medical-director.jpg'},
+  {name:'Blessing Ugwu', role:'Registered Nurse', dept:'Nursing & Patient Care', photo:'assets/team-registered-nurse.jpg'},
+  {name:'Adeleke Cecilia Funmilayo', role:'Midwife', dept:'Maternity & Antenatal', photo:'assets/team-midwife.jpg'},
+  {name:'Deborah Pam', role:'Laboratory Scientist', dept:'Diagnostics', photo:'assets/team-lab-scientist.jpg'},
+  {name:'To be confirmed', role:'Community Health Practitioner', dept:'Community Health', photo:'assets/team-community-health.jpg'}
 ];
 
 const FEES = [
@@ -215,7 +212,7 @@ const PAGE_ART = {
   childHealth:'assets/hero-immunization.jpg',
   about:'assets/hero-clinic.jpg',
   outreach:'assets/hero-outreach.jpg',
-  team:'assets/photo-lab.jpg',
+  team:'assets/hero-outreach.jpg',
   fees:'assets/hero-clinic.jpg',
   appointments:'assets/photo-antenatal.jpg',
   contact:'assets/hero-clinic.jpg',
@@ -262,7 +259,7 @@ function t(key){ const lang = (typeof localStorage!=='undefined' && localStorage
 function getLang(){ try{ return localStorage.getItem('ahu-lang') || 'en'; }catch(e){ return 'en'; } }
 
 const FIRSTAID = [
-  {id:'choking', title:'Choking', icon:'lungs',
+  {id:'choking', signs:['Sudden distress while eating — the person grabs at the throat.','Cannot speak, cough strongly, or breathe — or only a weak, wheezy cough.','Noisy, high-pitched breathing — or frightening silence with no air moving.','Face, lips or nails turning blue; panic in the eyes.'], title:'Choking', icon:'lungs', cat:'breathing',
     summary:'Someone cannot breathe, cough or speak properly after something got stuck in their throat.',
     redflag:'Call us or emergency services immediately if the person turns blue, loses consciousness, or cannot breathe at all.',
     steps:[
@@ -272,7 +269,7 @@ const FIRSTAID = [
       'Alternate 5 back blows and 5 abdominal thrusts until the object comes out or the person can breathe or cough normally.',
       'If the person becomes unconscious, lower them to the ground gently and call us or emergency services immediately while you begin basic CPR.',
       'For a baby under 1 year, use gentle back blows and chest thrusts instead of abdominal thrusts. Call us immediately for guidance.']},
-  {id:'bleeding', title:'Severe Bleeding', icon:'drop',
+  {id:'bleeding', signs:['Blood flowing steadily or spurting from a wound.','Clothes, ground or bandages soaking through quickly.','Skin going pale, cold and sweaty; the person feels dizzy or faint.','A fast heartbeat with weakness — signs of losing too much blood.'], title:'Severe Bleeding', icon:'drop', cat:'injury',
     summary:'A wound is bleeding heavily and needs to be controlled right away.',
     redflag:'Call us immediately for any wound that will not stop bleeding, spurts blood, or is very deep or large.',
     steps:[
@@ -282,7 +279,7 @@ const FIRSTAID = [
       'If blood soaks through, add more cloth on top rather than removing the first layer.',
       'Raise the injured area above the level of the heart if possible, while continuing pressure.',
       'Keep the person warm, still and calm, and call or WhatsApp us or emergency services while you continue applying pressure.']},
-  {id:'burns', title:'Burns', icon:'flame',
+  {id:'burns', signs:['Red, painful, swollen skin after heat, hot liquid, fire, chemicals or electricity.','Blisters forming — do not burst them.','White, brown or black patches that feel painless — a deep burn, come at once.','Swelling around jewellery, watches or tight clothes near the burn.'], title:'Burns', icon:'flame', cat:'injury',
     summary:'Skin has been burned by heat, hot liquid, chemicals or electricity.',
     redflag:'Call us immediately for any burn on the face, hands, joints or genitals, any burn larger than the person\'s palm, or any burn that looks white, charred or leathery.',
     steps:[
@@ -292,7 +289,7 @@ const FIRSTAID = [
       'Cover loosely with a clean, non-fluffy cloth or cling film. Do not use ice, butter, toothpaste or raw egg on a burn.',
       'Do not burst any blisters.',
       'For anything beyond a small, minor burn, call or bring the person to us right away.']},
-  {id:'fainting', title:'Fainting &amp; Unconsciousness', icon:'alert',
+  {id:'fainting', signs:['Pale, sweaty, cold skin with dizziness, nausea or vision going dark just before falling.','A brief blackout, usually under a minute, with a slow, weak pulse.','Quick recovery when lying flat with legs raised.','Repeated faints, or no waking within a minute — call us at once.'], title:'Fainting &amp; Unconsciousness', icon:'alert', cat:'emergency',
     summary:'Someone has fainted, or is unresponsive when you speak to them or touch their shoulder.',
     redflag:'Call us immediately if the person does not wake within a minute, is not breathing normally, or fainting keeps happening.',
     steps:[
@@ -302,7 +299,7 @@ const FIRSTAID = [
       'Check that they are breathing normally. If they are not breathing normally, begin CPR and call us or emergency services immediately.',
       'Once they come round, keep them lying down and let them recover slowly. Do not sit them up too fast or give food or drink right away.',
       'Bring them in for a check-up even after they recover, especially if this has not happened before.']},
-  {id:'seizure', title:'Seizures &amp; Convulsions (incl. Fever Fits in Children)', icon:'alert',
+  {id:'seizure', signs:['Sudden stiffening, falling, or jerking of arms and legs that cannot be stopped.','Eyes rolling back, frothing at the mouth, sometimes a bitten tongue.','No response during the shaking, lasting seconds to a few minutes.','Deep sleep or confusion afterwards; in children, shaking during a high fever.'], title:'Seizures &amp; Convulsions (incl. Fever Fits in Children)', icon:'alert', cat:'emergency',
     summary:'Someone is having a seizure or convulsion, including a febrile convulsion in a child with fever.',
     redflag:'Call us immediately if a seizure lasts longer than 5 minutes, happens again soon after, or the person is injured, pregnant, or not breathing well afterward.',
     steps:[
@@ -312,7 +309,7 @@ const FIRSTAID = [
       'Time the seizure. Once the shaking stops, gently turn them onto their side into the recovery position to keep their airway clear.',
       'For a child with a fever fit, loosen their clothing and keep the room cool, but do not put them in cold water.',
       'Call or bring them to us as soon as the seizure ends, even if it seems to stop on its own.']},
-  {id:'snakebite', title:'Snake Bite', icon:'snake',
+  {id:'snakebite', signs:['Two small fang marks with sharp pain and fast-spreading swelling.','Bleeding from the bite, blurred vision, or bleeding gums.','Dizziness, vomiting or difficulty breathing after the bite.','A snake seen nearby — note its colours and size without chasing it.'], title:'Snake Bite', icon:'snake', cat:'bites',
     summary:'Someone has been bitten by a snake.',
     redflag:'Every snake bite needs to be seen urgently. Call us or come in immediately, even if the person feels fine.',
     steps:[
@@ -322,7 +319,7 @@ const FIRSTAID = [
       'Do not cut the wound, do not try to suck out venom, and do not apply a tight tourniquet or ice.',
       'Note the time of the bite and, if it is safe to do so, remember what the snake looked like. Do not waste time trying to catch or kill it.',
       'Call or bring the person to us immediately for antivenom assessment.']},
-  {id:'poisoning', title:'Suspected Poisoning', icon:'pill',
+  {id:'poisoning', signs:['An open container, sachet or bottle nearby — keep it for us to see.','Smell of chemicals, kerosene or fumes on breath or clothes.','Burns around the mouth, drooling, vomiting or sudden drowsiness.','Very small or very large pupils, or strange behaviour after eating or drinking something.'], title:'Suspected Poisoning', icon:'pill', cat:'bites',
     summary:'Someone may have swallowed, inhaled or been exposed to a poisonous or harmful substance.',
     redflag:'Call us immediately with the name of the substance if possible. Do not wait for symptoms to appear.',
     steps:[
@@ -332,7 +329,7 @@ const FIRSTAID = [
       'Keep the container or packaging of the substance, if there is one, to show our clinicians.',
       'If the person is unconscious but breathing, place them in the recovery position on their side.',
       'Call us or emergency services immediately with as much detail as you can: what, how much, and when.']},
-  {id:'not-breathing', title:'Not Breathing (Basic CPR)', icon:'heart',
+  {id:'not-breathing', signs:['No response to shouting or a firm tap on the shoulder.','Chest not rising and falling; no breath felt on your cheek over 10 seconds.','Lips, tongue or nails turning blue or grey.','Gasping only now and then is NOT normal breathing — start CPR.'], title:'Not Breathing (Basic CPR)', icon:'heart', cat:'breathing',
     summary:'A person is unresponsive and not breathing normally.',
     redflag:'This is always a life-threatening emergency. Call us or emergency services immediately, then begin CPR without delay.',
     steps:[
@@ -342,7 +339,7 @@ const FIRSTAID = [
       'Place the heel of one hand in the centre of the chest, the other hand on top, and push hard and fast, about 5 to 6cm deep, at a rate of 100 to 120 compressions a minute.',
       'Give 30 compressions, then, if trained, 2 rescue breaths, then continue in cycles of 30:2 without stopping.',
       'Keep going until the person starts breathing normally, trained help takes over, or you genuinely cannot continue.']},
-  {id:'pregnancy-emergency', title:'Pregnancy Emergency Warning Signs', icon:'baby',
+  {id:'pregnancy-emergency', signs:['Heavy vaginal bleeding — soaking pads quickly — during pregnancy or after birth.','Severe headache with blurred vision or seeing spots, or a fit.','The baby moving less or stopping entirely; waters breaking long before the due date.','High fever, foul-smelling discharge, or severe stomach pain after delivery.'], title:'Pregnancy Emergency Warning Signs', icon:'baby', cat:'emergency',
     summary:'Warning signs during pregnancy or shortly after birth that need urgent attention.',
     redflag:'Come in or call us immediately for any of: heavy vaginal bleeding, severe abdominal pain, a severe headache with blurred vision, convulsions, reduced or no baby movement, waters breaking before term, or a high fever after delivery.',
     steps:[
@@ -351,8 +348,146 @@ const FIRSTAID = [
       'Note when the symptoms started and anything else unusual, such as bleeding amount or when the baby last moved.',
       'Call or WhatsApp us straight away with these details so we can prepare for your arrival.',
       'If you cannot reach us and symptoms are severe, go to the nearest facility that can provide emergency obstetric care immediately.',
-      'Keep her warm and as comfortable as possible on the way.']}
+      'Keep her warm and as comfortable as possible on the way.']},
+  {id:'malaria', signs:['High fever with shaking chills, then sweating — often in repeating cycles.','Headache, body and joint pains, bitter taste and loss of appetite.','Vomiting or weakness that keeps the person from normal activity.','Warning change: confusion, very dark urine, yellow eyes or inability to drink — severe malaria, come at once.'], title:'Severe Malaria (Emergency Signs)', icon:'drop', cat:'fever',
+    summary:'Malaria is common, but some signs mean it has turned dangerous and needs urgent hospital care.',
+    redflag:'Come in or call us immediately for: convulsions, confusion or unconsciousness, inability to drink or breastfeed, repeated vomiting, very dark or no urine, yellow eyes, or severe weakness.',
+    steps:[
+      'If malaria is suspected, do a rapid malaria test as soon as possible — at home with an RDT kit or at the clinic. Do not guess.',
+      'Start the correct antimalarial only after a positive test, following the pack or health worker instructions. Finish the full course.',
+      'Bring fever down: remove extra clothes, sponge with lukewarm water, and give paracetamol in the right dose for age and weight. Never wrap a feverish child tightly.',
+      'Give plenty of fluids — water, breastmilk for babies, or ORS if there is vomiting or diarrhoea. Dark or very little urine is a danger sign.',
+      'Keep watching through the night. If any red-flag sign appears, or fever lasts more than 24 hours despite treatment, come to us immediately — severe malaria kills quickly but is treatable in hospital.']},
+  {id:'diarrhoea', signs:['Three or more loose, watery stools in a day.','Strong thirst, dry mouth and tongue, few or no tears when crying.','Sunken eyes and very little dark urine.','Rice-water stools (pale, watery with white flecks) suggest cholera — come at once.'], title:'Diarrhoea & Dehydration (incl. Cholera Signs)', icon:'wave', cat:'stomach',
+    summary:'Frequent watery stool drains the body fast, especially in children. Replacing fluid early saves lives.',
+    redflag:'Come in immediately for: many watery stools like rice-water, blood in stool, repeated vomiting, sunken eyes, no tears, great thirst or inability to drink, or no urine for hours.',
+    steps:[
+      'Start oral rehydration solution (ORS) at once: dissolve one ORS sachet in one litre of clean water. Give small sips often — a few spoonfuls every few minutes.',
+      'No ORS? Mix half a teaspoon of salt and six teaspoons of sugar in one litre of clean boiled water. It should taste like tears, not salty.',
+      'Keep feeding: continue breastfeeding babies, and give normal food to children and adults. Do not stop food — the body needs strength.',
+      'Give zinc to children with diarrhoea (10–20mg daily for 10–14 days) as a health worker advises; it shortens the illness.',
+      'Do not give antibiotics or anti-diarrhoea tablets on your own. If red-flag signs appear, or diarrhoea lasts more than 2 days, come to us immediately.']},
+  {id:'asthma', signs:['Whistling or wheezing sound when breathing out.','Tight chest and a dry cough that worsens at night or with dust and smoke.','Short breath when talking or walking — sentences break into single words.','Shoulders heaving and neck muscles straining to pull air in.'], title:'Asthma Attack', icon:'lungs', cat:'breathing',
+    summary:'Wheezing, coughing and difficulty breathing that comes in attacks. Quick action opens the airways.',
+    redflag:'Call us immediately if: lips or nails turn blue or grey, the reliever inhaler does not help within 15 minutes, breathing is so hard the person cannot speak or walk, or attacks keep returning.',
+    steps:[
+      'Sit the person upright — never lay them flat. Stay calm and reassure them; panic tightens breathing further.',
+      'Help them use their blue reliever inhaler (salbutamol): 4 puffs through a spacer, one puff at a time with slow breaths. Repeat every 4 minutes if needed on the way to care.',
+      'Move away from triggers: smoke, dust, strong perfume, cooking fumes. Loosen tight clothing around the neck.',
+      'If there is no inhaler, keep the person sitting upright and still, and get them to care fast — do not leave them alone.',
+      'After the attack settles, come for a review: attacks needing the reliever more than twice a week mean the asthma plan must change.']},
+  {id:'heatstroke', signs:['Heat exhaustion first: heavy sweating, headache, dizziness, cramps and nausea in the heat.','Heatstroke change: hot, dry, red skin with NO sweating and body temperature above 40°C.','Confusion, fainting or collapse after time in sun, traffic or a hot room.','Fits or unconsciousness in the heat — call us immediately.'], title:'Heat Exhaustion & Heatstroke', icon:'flame', cat:'stomach',
+    summary:'Too much sun and heat — on the farm, in traffic, or in a hot room — can shut the body down.',
+    redflag:'Call us immediately for: hot dry skin with no sweating, confusion or fainting, fits, body temperature above 40°C, or collapse in the heat.',
+    steps:[
+      'Move the person to shade or the coolest place at once. Lay them down and raise the legs slightly.',
+      'Cool fast: remove extra clothes, fan the skin, and sponge the whole body with cool water — especially neck, armpits and groin.',
+      'If awake and alert, give cool water or ORS in small sips. Do not give alcohol, hot drinks or energy drinks.',
+      'For cramps, rest the muscle and stretch it gently while cooling and drinking fluids.',
+      'If there is confusion, fainting or no sweating despite the heat, treat it as heatstroke: keep cooling during transport and come to us immediately.']},
+  {id:'dogbite', signs:['Teeth marks or a torn, bleeding wound from a dog, monkey or bat — even a small scratch counts.','Tingling, itching or pain spreading from an old bite site with fever.','The animal is stray, unvaccinated, acting strangely or drooling.','Late rabies signs — fear of water, confusion, spasms — mean it is almost too late: come the same day as the bite.'], title:'Dog Bite (Rabies Risk)', icon:'alert', cat:'bites',
+    summary:'Every dog bite can carry rabies, which is almost always fatal once symptoms start — but fully preventable with quick care.',
+    redflag:'Come in immediately for every dog, monkey or bat bite or scratch — even small ones. Also if the animal acted strangely, drooled, or is unknown.',
+    steps:[
+      'Wash the wound at once with plenty of soap and running water for a full 15 minutes. This single step removes most of the virus.',
+      'Apply iodine or spirit after washing. Do not close the wound tightly with bandage or stitches at home.',
+      'Do not apply pepper, herbs or traditional mixtures to the wound — they do not kill the virus and can worsen infection.',
+      'Note the dog: owned or stray, vaccinated or not, and where it is now. If safe, watch the animal for 10 days without killing it.',
+      'Come to us the same day for rabies vaccine assessment and tetanus cover. Every hour counts — start vaccines as early as possible.']},
+  {id:'fracture', signs:['A snap heard or felt at the moment of a fall, knock or crash.','Swelling with a bent, shortened or deformed limb that cannot be used.','Sharp pain that worsens with the slightest touch or movement.','Numbness, or fingers or toes beyond the injury turning cold, pale or blue.'], title:'Broken Bones, Falls & Sprains', icon:'shieldCheck', cat:'injury',
+    summary:'A fall, crash or heavy knock can break or dislocate a bone. Good handling prevents further damage.',
+    redflag:'Come in immediately for: a bent or deformed limb, bone showing through skin, numbness or cold or blue fingers or toes beyond the injury, or a head or back injury with weakness or confusion.',
+    steps:[
+      'Keep the injured part completely still. Do not straighten a bent limb or push a bone back in.',
+      'Support it with a splint: a folded newspaper, stick or cardboard tied above and below the break with cloth — firm but not tight.',
+      'Cool swelling with a cloth-wrapped cold object for 15 minutes. Remove rings, watches and tight shoes before swelling starts.',
+      'For an open wound over the break, cover loosely with a clean cloth. Do not wash deep inside the wound.',
+      'Carry — do not walk — the person to care. For back, neck or head injury, keep them flat and still and call us to arrange transport.']},
+  {id:'nosebleed', signs:['Blood dripping or flowing from one or both nostrils, often after heat, nose-picking or a knock.','Blood trickling down the back of the throat with a need to spit.','Bleeding that restarts the moment pressure is released too early.','Frequent bleeds, or bleeding with easy bruising elsewhere — tell us.'], title:'Nosebleed', icon:'drop', cat:'injury',
+    summary:'Most nosebleeds look scary but stop with simple pressure. Hot dry harmattan air is a common trigger.',
+    redflag:'Call us if: bleeding lasts more than 20 minutes despite pressure, both nostrils pour blood, bleeding follows a hard knock to the head, or nosebleeds happen often or with easy bruising.',
+    steps:[
+      'Sit upright and lean the head slightly forward — never tilt back, so blood does not flow down the throat.',
+      'Pinch the soft lower part of the nose shut with thumb and finger, and hold without checking for 15 full minutes by the clock.',
+      'Spit out blood in the mouth rather than swallowing; swallowing causes vomiting.',
+      'After it stops, rest for an hour: no blowing or picking the nose, no hot food and no heavy lifting for the day.',
+      'For frequent bleeds in harmattan, keep the nose moist with a little petroleum jelly and drink enough water daily.']},
+  {id:'stroke', signs:['Face: one side droops when smiling. Arm: one arm drifts down when both are raised. Speech: words slur or sound strange.','Sudden vision loss, double vision, or the worst headache of their life.','Sudden dizziness, loss of balance, or one-sided numbness.','Any ONE of these starting suddenly is a stroke until proven otherwise.'], title:'Stroke (FAST)', icon:'clock', cat:'emergency',
+    summary:'A burst or blocked vessel in the brain. Treatment in the first hours can save speech, movement and life.',
+    redflag:'Call us immediately — every minute counts. Use FAST: Face drooping, Arm weakness, Speech difficulty — Time to call now.',
+    steps:[
+      'Check FAST: ask them to smile (does one side droop?), raise both arms (does one drift down?), repeat a simple sentence (strange or slurred?). Any one sign is an emergency.',
+      'Note the exact time symptoms started and tell us — it decides which hospital treatment is possible.',
+      'Lay the person on their side with the head slightly raised if unconscious or vomiting. Loosen tight clothing.',
+      'Do not give food, water, aspirin, palm oil or any local mixture. Do not wait to "see if it passes" — go at once.',
+      'Keep them calm and still during transport, and call ahead so we prepare before you arrive.']},
+  {id:'heartattack', signs:['Pressure, heaviness, squeezing or pain in the centre of the chest lasting more than 5 minutes.','Pain spreading to the arm, neck, jaw, back or stomach.','Cold sweat, nausea or sudden breathlessness with the discomfort.','Unlike sharp pinpoint pain that changes with touch, heart pain feels deep and crushing.'], title:'Heart Attack (Chest Pain)', icon:'heart', cat:'emergency',
+    summary:'Crushing chest pain or pressure that may spread to the arm, neck or jaw. Fast hospital care saves heart muscle.',
+    redflag:'Call us immediately for: chest pressure, heaviness or pain lasting more than 5 minutes, pain spreading to arm, neck, jaw or back, cold sweat, or sudden breathlessness with chest discomfort.',
+    steps:[
+      'Stop all activity and sit or lie down at once. Keep the person still and calm — movement strains the heart.',
+      'If prescribed, help them take their nitroglycerin or chew 300mg aspirin — unless allergic or told never to take it.',
+      'Loosen tight clothing and open windows for air. Do not let them drive themselves to hospital.',
+      'If they collapse and stop breathing normally, start CPR and call us immediately.',
+      'Note when the pain started and what it feels like, and come to us or the nearest emergency unit without delay.']},
+  {id:'anaphylaxis', signs:['Within minutes of a food, drug, insect sting or injection: itching and widespread hives.','Swelling of the lips, tongue, face or eyelids.','Throat tightness, hoarse voice, noisy breathing or wheezing.','Dizziness, fainting or vomiting as blood pressure drops.'], title:'Severe Allergy (Anaphylaxis)', icon:'syringe', cat:'chronic',
+    summary:'A sudden severe reaction to food, drugs, insect stings or injections — swelling, hives and breathing trouble that can kill in minutes.',
+    redflag:'Call us immediately for: swelling of lips, tongue or face, throat tightness or noisy breathing, dizziness or fainting after a food, drug or sting, or widespread hives with vomiting.',
+    steps:[
+      'Act fast: if they carry an adrenaline auto-injector (EpiPen), use it at once into the outer thigh — through clothing is fine.',
+      'Lay the person flat with legs raised. If vomiting or struggling to breathe, roll them onto their side.',
+      'Call us immediately even if they feel better after the injection — a second wave often follows within hours.',
+      'Do not give food, water or more drugs by mouth while the reaction continues.',
+      'After recovery, come for review: identify the trigger and get an action plan and injector for next time.']},
+  {id:'lowsugar', signs:['In a person with diabetes who missed a meal or took insulin or drugs: shaking and sweating.','Sudden hunger, fast heartbeat and pale skin.','Blurred vision, headache and difficulty concentrating or speaking clearly.','Confusion, aggression, drowsiness or fits — give nothing by mouth, call us.'], title:'Low Blood Sugar (Diabetes Emergency)', icon:'pill', cat:'chronic',
+    summary:'Too little sugar in the blood — from missed meals, too much insulin or diabetes drugs — causes shaking, sweating and confusion.',
+    redflag:'Call us immediately if: the person is confused, aggressive or drowsy, has fits, or is unconscious. Never force food or drink into an unconscious person.',
+    steps:[
+      'If awake and able to swallow: give fast sugar at once — 3–4 glucose tablets, a small box of juice, or 3 teaspoons of sugar or honey in water.',
+      'Recheck after 15 minutes. If still shaky or confused, repeat the fast sugar.',
+      'Once recovered, give a longer-lasting snack — bread, groundnuts or a meal — to stop it dropping again.',
+      'If drowsy, confused or unconscious: give nothing by mouth. Turn them onto their side and call us immediately.',
+      'After any severe episode, come for a review of drugs, meals and sugar targets so it does not happen again.']},
+  {id:'ebola', signs:['Sudden high fever with intense weakness, muscle pain, headache and sore throat.','Vomiting and diarrhoea, which may contain blood; stomach pain.','Unexplained bleeding from eyes, nose, gums, or in stool and vomit.','A recent touch of a sick person, their fluids, or a dead body — or deaths around the same time in the community.'], title:'Ebola (Bleeding Fever Signs)', icon:'alert', cat:'fever',
+    summary:'A rare but deadly bleeding fever that spreads through blood and body fluids. Early isolation and hospital care save lives.',
+    redflag:'Call us immediately — do not travel or wait in crowded places — for: sudden high fever with severe weakness after contact with a sick person or dead body, vomiting or diarrhoea with blood, unexplained bleeding from eyes, nose, gums or stool, or many sudden deaths in the community.',
+    steps:[
+      'Do not touch the sick person, their bedding, vomit or stool with bare hands. Wear gloves or plastic bags on your hands if you must help.',
+      'Keep the sick person apart from others in a separate room. Only one caregiver should go in, wearing gloves and a mask.',
+      'Wash hands with soap and water after every contact. Disinfect soiled clothes and surfaces with strong bleach solution (Jik).',
+      'Do not wash or touch dead bodies. Call health authorities for safe burial — funerals spread Ebola fast.',
+      'Call us immediately for advice and referral to an isolation centre. Survivors need follow-up care — support them without stigma.']},
+  {id:'lassafever', signs:['Fever that refuses to break after 2–3 days of full malaria treatment.','Sore throat with white patches, chest pain and persistent vomiting.','Stomach pain, bleeding, or swelling of the face and neck.','Rats entering the house or food store — the classic background clue.'], title:'Lassa Fever', icon:'drop', cat:'fever',
+    summary:'A rat-spread fever common in Nigeria, from food contaminated by rat urine or droppings. Early hospital treatment works well.',
+    redflag:'Come in quickly for: fever that does not break after 2–3 days of malaria treatment, sore throat with white patches, chest or stomach pain, vomiting, bleeding, or swelling of the face — especially where rats enter the house.',
+    steps:[
+      'Treat every persistent fever seriously: if fever continues after full malaria treatment, return to care at once and mention rats in the house.',
+      'Store food and water in sealed containers, and keep the kitchen and compound clean so rats cannot reach food.',
+      'Block rat holes, clear bushes around the house, and dispose of refuse far from the home. Cats help reduce rats.',
+      'Avoid drying food openly on the ground along roadsides where rats pass; sun-dry on raised racks and cover it.',
+      'Nurses and caregivers: wear gloves with every patient who bleeds or vomits, and isolate suspected cases — Lassa spreads in hospitals too.']},
+  {id:'coronavirus', signs:['Fever with a new dry cough, tiredness and body aches.','Loss of taste or smell without a blocked nose.','Sore throat, headache or diarrhoea in the early days.','Warning turn: breathlessness, chest pressure or confusion days into the illness — call us.'], title:'Coronavirus (COVID-19)', icon:'lungs', cat:'fever',
+    summary:'A contagious illness that spreads through coughs, sneezes and close contact. Most cases are mild, but some need oxygen urgently.',
+    redflag:'Call us immediately for: difficulty breathing or shortness of breath, chest pain or pressure, confusion, lips turning blue, or oxygen level below 94% if you have a meter.',
+    steps:[
+      'Test early when fever, cough, loss of taste or smell, or body pains appear — use a rapid test or come to the clinic.',
+      'Isolate at home for at least 5 days: separate room, mask around others, no visitors, and good airflow through windows.',
+      'Treat symptoms: rest, plenty of fluids, and paracetamol for fever and pains. Antibiotics do not treat viruses — do not demand them.',
+      'Watch breathing closely in older people and those with hypertension, diabetes or asthma. Worsening breathlessness needs hospital oxygen.',
+      'Prevent spread: wash hands often, wear masks in crowded places, keep vaccines up to date, and ventilate rooms.']},
+  {id:'mpox', signs:['Fever and headache first, with swollen glands in the neck or groin.','A rash that becomes raised bumps, then blisters with pus, then scabs — often starting on the face.','Muscle and back pain with deep tiredness.','Sores in the mouth, eyes or private parts that make eating or urinating painful.'], title:'Mpox (Monkeypox)', icon:'shieldCheck', cat:'fever',
+    summary:'A rash illness with fever and swollen glands that spreads through close skin contact. Most people recover, but sores need care.',
+    redflag:'Come in for: a new rash with fever and swollen glands, painful sores in the mouth, eyes or private parts, sores that look infected (yellow crust, spreading redness), or rash in a pregnant woman or small child.',
+    steps:[
+      'Do not scratch or burst the sores. Keep them clean with soap and water, and cover them loosely to avoid spreading.',
+      'Isolate from others until all scabs fall off and fresh skin forms — avoid skin contact, shared bedding and sexual contact.',
+      'Fever and pain: rest, fluids and paracetamol. Watch children closely — they can dehydrate faster.',
+      'Wash hands often and wash clothes and bedding separately in hot water. Wear gloves when handling used linen.',
+      'Come to us for review: we confirm the diagnosis, treat infected sores, and advise when it is safe to mix with others again.']}
 ];
+
+/* First-aid browse categories (labels via t('fa.cat.<id>')). */
+const FA_CATS = ['all','fever','breathing','injury','bites','stomach','emergency','chronic'];
 
 const FAQS = [
   {q:'Do I need an appointment to be seen?', a:'No, we are open 24/7 and walk-ins are always welcome, especially for emergencies. Booking an appointment simply helps us prepare for you in advance.'},

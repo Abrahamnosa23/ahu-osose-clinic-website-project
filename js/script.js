@@ -332,25 +332,28 @@ function pageServiceDetail(id){
   </section>`;
 }
 
+function teamPhotoAlt(tm){
+  if(tm.name && tm.name!=='To be confirmed') return `Portrait of ${tm.name}, ${tm.role}`;
+  return `Photo of our ${tm.role}`;
+}
 function pageTeam(){
   return `
   <section class="page-hero container">
     <div class="breadcrumb"><a href="#/">${t('crumb.home')}</a> / ${t('nav.team')}</div>
     <h1>${t('team.title')}</h1>
     <p class="lead">${t('team.lead')}</p>
-    ${pageMedia(PAGE_ART.team)}
   </section>
   <section class="band" style="padding-top:20px;">
-    <div class="container grid grid-4">
+    <div class="container grid grid-3">
       ${locTeam().map(tm=>`
         <div class="team-card">
-          <div class="team-photo"><span class="team-initials">${esc(tm.role.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span></div>
+          <div class="team-photo">${tm.photo ? `<img src="${tm.photo}" alt="${esc(teamPhotoAlt(tm))}" loading="lazy">` : `<span class="team-initials">${esc(tm.role.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span>`}</div>
           <div class="team-body">
             <div class="role">${tm.dept}</div>
             <h3>${tm.role}</h3>
             <p class="small" style="margin:6px 0 2px;"><strong>${tm.name}</strong></p>
-            <p class="small muted" style="margin:0;">${tm.qual}<br>${tm.reg}</p>
-            <p class="small" style="margin-top:8px;">${tm.bio}</p>
+            ${(tm.qual||tm.reg) ? `<p class="small muted" style="margin:0;">${tm.qual||''}${(tm.qual&&tm.reg)?'<br>':''}${tm.reg||''}</p>` : ''}
+            ${tm.bio ? `<p class="small" style="margin-top:8px;">${tm.bio}</p>` : ''}
           </div>
         </div>`).join('')}
     </div>
@@ -360,12 +363,82 @@ function pageTeam(){
   </section>`;
 }
 
-function firstAidTopicList(){
-  return locFirstAidMeta().map(f=>`
+function firstAidTopicList(list){
+  return (list || locFirstAidMeta()).map(f=>`
     <a class="fa-card" href="#/first-aid/${f.id}">
       <div class="fa-icon">${icon(f.icon)}</div>
       <div><h3>${f.title}</h3><p>${f.summary}</p></div>
     </a>`).join('');
+}
+
+/* ---- First-aid browse: search + category chips + numbered pages ---- */
+var faState = { q:'', cat:'all', page:1 };
+var FA_PER_PAGE = 9;
+function faFiltered(){
+  const q = (faState.q||'').trim().toLowerCase();
+  return locFirstAidMeta().filter(f=>{
+    if(faState.cat!=='all' && f.cat!==faState.cat) return false;
+    if(!q) return true;
+    return (f.title+' '+f.summary).toLowerCase().includes(q);
+  });
+}
+function paintFirstAid(){
+  const grid = document.getElementById('fa-grid');
+  if(!grid) return;
+  const all = faFiltered();
+  const pages = Math.max(1, Math.ceil(all.length / FA_PER_PAGE));
+  if(faState.page > pages) faState.page = pages;
+  const start = (faState.page-1) * FA_PER_PAGE;
+  const items = all.slice(start, start + FA_PER_PAGE);
+  grid.innerHTML = items.length ? firstAidTopicList(items)
+    : `<div class="card" style="grid-column:1/-1;"><p style="margin:0 0 12px;">${t('fa.noresult')}</p><button type="button" class="btn btn-outline btn-sm" id="fa-reset">${t('fa.allguides')}</button></div>`;
+  const reset = document.getElementById('fa-reset');
+  if(reset) reset.addEventListener('click', ()=>{
+    faState.q=''; faState.cat='all'; faState.page=1;
+    const s = document.getElementById('fa-search'); if(s) s.value='';
+    document.querySelectorAll('#fa-cats .chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.cat==='all'?'true':'false'));
+    paintFirstAid();
+  });
+  const count = document.getElementById('fa-count');
+  if(count){
+    const from = all.length ? start+1 : 0;
+    const to = Math.min(start + FA_PER_PAGE, all.length);
+    count.textContent = `${from}–${to} ${t('fa.of')} ${all.length} ${t('fa.guides')} · ${t('fa.page')} ${faState.page} ${t('fa.of')} ${pages}`;
+  }
+  const nav = document.getElementById('fa-pages');
+  if(nav){
+    let nums = '';
+    for(let p=1; p<=pages; p++){
+      nums += `<button type="button" class="page-num${p===faState.page?' current':''}" data-page="${p}" aria-label="${t('fa.page')} ${p}"${p===faState.page?' aria-current="page"':''}>${p}</button>`;
+    }
+    nav.innerHTML = pages>1
+      ? `<button type="button" class="page-nav" id="fa-prev" ${faState.page<=1?'disabled':''} aria-label="${t('fa.prev')}">‹ ${t('fa.prev')}</button>${nums}<button type="button" class="page-nav" id="fa-next" ${faState.page>=pages?'disabled':''} aria-label="${t('fa.next')}">${t('fa.next')} ›</button>`
+      : '';
+    const go = (p)=>{
+      faState.page = p;
+      paintFirstAid();
+      grid.scrollIntoView({behavior:'smooth', block:'start'});
+    };
+    const prev = document.getElementById('fa-prev');
+    const next = document.getElementById('fa-next');
+    if(prev) prev.addEventListener('click', ()=>go(faState.page-1));
+    if(next) next.addEventListener('click', ()=>go(faState.page+1));
+    nav.querySelectorAll('.page-num').forEach(b=>b.addEventListener('click', ()=>go(Number(b.dataset.page))));
+  }
+}
+function initFirstAidList(){
+  const search = document.getElementById('fa-search');
+  if(search) search.addEventListener('input', ()=>{
+    faState.q = search.value; faState.page = 1; paintFirstAid();
+  });
+  document.querySelectorAll('#fa-cats .chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      faState.cat = chip.dataset.cat; faState.page = 1;
+      document.querySelectorAll('#fa-cats .chip').forEach(c=>c.setAttribute('aria-pressed', c===chip?'true':'false'));
+      paintFirstAid();
+    });
+  });
+  paintFirstAid();
 }
 
 function pageFirstAidList(){
@@ -381,8 +454,19 @@ function pageFirstAidList(){
     </div>
   </section>
   <section class="band" style="padding-top:24px;">
-    <div class="container grid grid-3">
-      ${firstAidTopicList()}
+    <div class="container">
+      <div class="fa-tools">
+        <div class="field" style="margin-bottom:12px;">
+          <label for="fa-search">${t('fa.search')}</label>
+          <input type="text" id="fa-search" placeholder="${t('fa.searchph')}" autocomplete="off" value="${String(faState.q||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}">
+        </div>
+        <div class="chips" id="fa-cats" role="group" aria-label="${t('fa.search')}">
+          ${FA_CATS.map(c=>`<button type="button" class="chip${faState.cat===c?' active':''}" data-cat="${c}" aria-pressed="${faState.cat===c?'true':'false'}">${t('fa.cat.'+c)}</button>`).join('')}
+        </div>
+        <p class="small muted" id="fa-count" role="status" aria-live="polite" style="margin:12px 0 0;"></p>
+      </div>
+      <div class="grid grid-3" id="fa-grid" style="margin-top:16px;"></div>
+      <nav class="pager" id="fa-pages" aria-label="${t('fa.page')}" style="margin-top:20px;"></nav>
     </div>
   </section>`;
 }
@@ -404,7 +488,11 @@ function pageFirstAidDetail(id){
   <section class="band" style="padding-top:24px;">
     <div class="container two-col">
       <div>
-        <h2>${t('fa.steps')}</h2>
+        <h2>${t('fa.signs')}</h2>
+        <ul class="signs-list">
+          ${locFirstAidSigns(id).map(s=>`<li>${s}</li>`).join('')}
+        </ul>
+        <h2 style="margin-top:28px;">${t('fa.steps')}</h2>
         <ol style="color:var(--text-soft); display:flex; flex-direction:column; gap:14px; padding-left:22px;">
           ${steps.map(st=>`<li style="padding-left:4px;">${st}</li>`).join('')}
         </ol>
@@ -1205,7 +1293,7 @@ const routes = [
   {re:/^\/outreach$/, render:()=>pageOutreach(), title:'Community Outreach: Ahu-Osose Clinic'},
   {re:/^\/admin$/, render:()=>pageAdmin(), title:'Staff Queue: Ahu-Osose Clinic', after:initAdminPage},
   {re:/^\/team$/, render:()=>pageTeam(), title:'Our Team: Ahu-Osose Clinic'},
-  {re:/^\/first-aid$/, render:()=>pageFirstAidList(), title:'First Aid Guide: Ahu-Osose Clinic'},
+  {re:/^\/first-aid$/, render:()=>pageFirstAidList(), title:'First Aid Guide: Ahu-Osose Clinic', after:initFirstAidList},
   {re:/^\/first-aid\/([\w-]+)$/, render:(m)=>pageFirstAidDetail(m[1]), title:'First Aid: Ahu-Osose Clinic'},
   {re:/^\/appointments$/, render:()=>pageAppointments(), title:'Book an Appointment: Ahu-Osose Clinic', after:initAppointmentsPage},
   {re:/^\/contact$/, render:()=>pageContact(), title:'Contact Us: Ahu-Osose Clinic', after:initContactPage},
@@ -1291,6 +1379,7 @@ function openDrawer(){
   lastFocusBeforeDrawer = document.activeElement;
   drawer.classList.add('open'); menuToggle.setAttribute('aria-expanded','true');
   menuToggle.setAttribute('aria-label','Close menu');
+  document.body.classList.add('drawer-open');
   const first = drawer.querySelector('.drawer-close');
   if(first) first.focus({preventScroll:true});
 }
@@ -1298,8 +1387,13 @@ function closeDrawer(){
   if(!drawer.classList.contains('open')) return;
   drawer.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
   menuToggle.setAttribute('aria-label','Open menu');
+  document.body.classList.remove('drawer-open');
   if(lastFocusBeforeDrawer && document.contains(lastFocusBeforeDrawer)){ lastFocusBeforeDrawer.focus({preventScroll:true}); }
 }
+/* If the viewport grows back to desktop nav, never leave the drawer hanging open. */
+window.addEventListener('resize', ()=>{
+  if(window.innerWidth > 1120) closeDrawer();
+});
 if(menuToggle) menuToggle.addEventListener('click', ()=>{ drawer.classList.contains('open') ? closeDrawer() : openDrawer(); });
 document.querySelectorAll('[data-close-drawer]').forEach(el=>el.addEventListener('click', closeDrawer));
 if(drawer) drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeDrawer));
