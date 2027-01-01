@@ -442,3 +442,168 @@ body.large-text p, body.large-text li{max-width:68ch;}
   .utility-inner{gap:8px;}
   #fab-wrap{right:14px; bottom:calc(14px + var(--safe-b));}
 }
+
+/* =====================================================
+   MOBILE RESPONSIVE LAYER — no desktop distortion.
+   Desktop (above 1120px) keeps every rule above as-is.
+   Everything below only tightens small screens and
+   guards against horizontal overflow.
+   ===================================================== */
+
+/* Global overflow + fluid-media guards (all screens, harmless on desktop) */
+html, body{overflow-x:clip;}
+@supports not (overflow: clip){ html, body{overflow-x:hidden;} }
+body{overflow-wrap:break-word;}
+img, video, iframe{max-width:100%; height:auto;}
+img.brand-mark{height:auto;}
+.grid > *, .two-col > *, .footer-grid > *, .hero-grid > *{min-width:0;}
+p, li, a, span, strong, h1, h2, h3{overflow-wrap:break-word;}
+table{max-width:100%;}
+
+/* ---------- Header / nav: hamburger must never get crowded out ---------- */
+.header-inner{flex-wrap:nowrap; min-width:0;}
+.brand{min-width:0; overflow:hidden;}
+.brand-text{min-width:0; overflow:hidden;}
+.brand-text strong{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.menu-toggle{background:var(--surface); border-color:var(--border-strong); flex:0 0 auto;}
+.menu-toggle:hover, .menu-toggle:focus-visible{border-color:var(--green-accent); color:var(--green-accent);}
+.header-actions{flex:0 0 auto; min-width:0;}
+.header-actions .btn{white-space:nowrap;}
+
+/* Drawer open state: lock background scroll (JS toggles .drawer-open on body) */
+body.drawer-open{overflow:hidden;}
+#mobile-drawer .drawer-panel{overscroll-behavior:contain;}
+
+/* ---------- Emergency strip: links wrap with touch-sized hit areas ---------- */
+.emg-strip-links{display:flex; flex-wrap:wrap; gap:2px 6px; align-items:center;}
+.emg-strip-links a{display:inline-flex; align-items:center; min-height:44px; padding:6px 4px;}
+
+/* ---------- Utility bar: stack neatly on phones ---------- */
+@media (max-width:640px){
+  .utility-inner{align-items:stretch;}
+  .util-item select{max-width:150px;}
+  .util-toggles{width:100%;}
+  .util-toggles .util-btn{flex:1 1 auto; text-align:center;}
+  .util-link{display:inline-flex; align-items:center; min-height:44px;}
+}
+
+/* ---------- Header compaction for narrow phones ---------- */
+@media (max-width:640px){
+  .header-inner{gap:8px; padding:10px 12px 8px;}
+  .brand-mark{width:36px; height:36px;}
+  .brand-text strong{font-size:.95rem;}
+  .brand-text span{font-size:.6rem;}
+  .header-actions{gap:6px;}
+  .header-actions .btn-sm{padding:10px 12px; font-size:.8rem; min-height:44px;}
+}
+@media (max-width:380px){
+  .header-inner{gap:6px; padding:10px 10px 8px;}
+  .brand-text strong{font-size:.88rem;}
+  /* Keep both emergency actions, but shorten WhatsApp to fit 320px screens */
+  .header-actions .btn-sm{padding:9px 10px; font-size:.76rem;}
+}
+
+/* ---------- Hero cinema: never clip CTAs on short / narrow screens ---------- */
+@media (max-width:640px){
+  .hero-cinema{height:auto; min-height:540px; display:flex; flex-direction:column;}
+  .cinema-content{height:auto; padding-top:52px; padding-bottom:52px; justify-content:center;}
+  .cinema-content h1{font-size:clamp(1.85rem, 8vw, 2.4rem); overflow-wrap:break-word;}
+  .cinema-lead{font-size:1rem;}
+  .cinema-caption{font-size:.84rem; max-width:100%;}
+  .cinema-ctas{width:100%;}
+  .cinema-ctas .btn{flex:1 1 100%; width:100%;}
+  .hero-cinema .cinema-slides{position:absolute; inset:0;}
+}
+@media (max-width:380px){
+  .cinema-content{padding-top:44px; padding-bottom:44px;}
+  .cinema-content h1{font-size:clamp(1.7rem, 9vw, 2.1rem);}
+}
+
+/* ---------- Classic hero grid (fallback pages) ---------- */
+@media (max-width:900px){
+  .hero-art{max-width:420px;}
+  .hero-slideshow .slides{max-height:380px;}
+}
+
+/* ---------- Cards / gallery: no squeeze, no sideways page scroll ---------- */
+@media (max-width:640px){
+  .grid{gap:16px;}
+  .card-art{height:140px;}
+  .grid-2 .card-art{height:180px;}
+  .gallery{grid-auto-columns:minmax(200px, 78vw); -webkit-overflow-scrolling:touch; scroll-padding:0 18px;}
+  .gallery-item img{height:130px;}
+  .two-col{gap:24px;}
+}
+
+/* ---------- Calendar + slots: fit 320px without overflow ---------- */
+.cal-grid{min-width:0;}
+@media (max-width:480px){
+  .cal-day{min-width:0;}
+  .cal{padding:14px 12px 16px;}
+  .cal-grid{gap:4px;}
+  .cal-day{font-size:.85rem; border-radius:10px; aspect-ratio:auto; min-height:44px; padding:6px 0;}
+  .cal-day.empty{min-height:0;}
+  .cal-head button{width:44px; height:44px;}
+  .slots{gap:8px;}
+  .slot{flex:1 1 calc(33.333% - 8px); min-width:0; min-height:44px; padding:12px 6px; font-size:.84rem; text-align:center;}
+}
+
+/* ---------- Fee / admin rows: stack actions on phones ---------- */
+@media (max-width:560px){
+  .fee-row{flex-direction:column; align-items:stretch;}
+  .fee-row > span:last-child{justify-content:flex-start !important;}
+  .license-row{flex-direction:column;}
+}
+
+/* ---------- Utility / emergency / footer safety nets ---------- */
+@media (max-width:640px){
+  h1{overflow-wrap:break-word;}
+  .page-hero{overflow-wrap:break-word;}
+  .page-media img{height:220px;}
+  .footer-bottom{flex-direction:column; gap:4px;}
+}
+@media (max-width:380px){
+  .container{padding:0 14px;}
+  .page-hero{padding:28px 14px 6px;}
+  .page-media img{height:190px;}
+  .btn{padding:12px 18px;}
+}
+
+/* ---------- FAB: never overflow tiny viewports ---------- */
+#fab-menu{max-width:calc(100vw - 28px);}
+#fab-menu a{max-width:100%; overflow-wrap:break-word;}
+
+/* ---------- Drawer: comfortable on short landscape phones ---------- */
+@media (max-height:500px){
+  .drawer-panel{padding-top:calc(10px + var(--safe-t)); padding-bottom:calc(14px + var(--safe-b));}
+  .drawer-panel a{padding:10px 8px; min-height:44px; font-size:.95rem;}
+  .drawer-emg{margin-top:10px;}
+}
+
+/* =====================================================
+   OUR TEAM: staff photos + team collage hero
+   ===================================================== */
+.team-photo:has(img){display:block; padding:0; overflow:hidden;}
+.team-photo img{width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; object-position:top center; display:block;}
+
+/* =====================================================
+   FIRST AID BROWSE: search, category chips, pager
+   ===================================================== */
+.fa-tools{max-width:none;}
+.chips{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+@media (max-width:900px){ .chips{grid-template-columns:repeat(2,1fr);} }
+.chip{padding:10px 18px; border-radius:999px; border:2px solid var(--border-strong); background:var(--surface); color:var(--text-soft); font-family:inherit; font-weight:600; font-size:.87rem; cursor:pointer; min-height:44px; min-width:0; text-align:center; transition:border-color .15s ease, background .15s ease;}
+.chip:hover{border-color:var(--green-accent); color:var(--green-accent);}
+.chip[aria-pressed="true"]{background:var(--green-700); border-color:var(--green-700); color:#fff;}
+.pager{display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center;}
+.page-num, .page-nav{font-family:inherit; font-weight:700; cursor:pointer; border-radius:12px; border:2px solid var(--border-strong); background:var(--surface); color:var(--text); min-width:48px; min-height:48px; padding:10px 16px; font-size:.92rem;}
+.page-num:hover:not(.current), .page-nav:hover:not([disabled]){border-color:var(--green-accent); color:var(--green-accent);}
+.page-num.current{background:var(--green-700); border-color:var(--green-700); color:#fff;}
+.signs-list{list-style:none; padding:0; margin:0 0 8px; display:flex; flex-direction:column; gap:10px;}
+.signs-list li{position:relative; padding:12px 14px 12px 40px; background:var(--surface-2); border:1.5px solid var(--border); border-radius:14px; color:var(--text-soft); font-size:.95rem;}
+.signs-list li::before{content:""; position:absolute; left:14px; top:16px; width:12px; height:12px; border-radius:50%; background:var(--gold-500); border:2px solid var(--green-700);}
+.page-nav[disabled]{opacity:.45; cursor:not-allowed;}
+@media (max-width:480px){
+  .chip{padding:9px 14px; font-size:.82rem;}
+  .page-nav{flex:1 1 auto;}
+}
